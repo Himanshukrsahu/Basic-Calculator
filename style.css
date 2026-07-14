@@ -1,0 +1,282 @@
+/* =============================================
+   CSS VARIABLES (colors used for dark/light mode)
+   ============================================= */
+:root {
+  --bg-page: #383a40;
+  --calc-bg: #7986ab;
+  --display-bg: #161922;
+  --btn-number: #2a2e38;
+  --btn-number-hover: #343945;
+  --btn-function: #3a3f4b;
+  --btn-function-hover: #454b58;
+  --btn-operator: #612c01;
+  --btn-operator-hover: #e0975a;
+  --btn-equals: #d38a4d;
+  --text-main: #f5f3ef;
+  --text-dim: #9a9ea6;
+  --error-color: #9b3b34;
+  --shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+/* Light mode colors (applied when body has the "light-mode" class) */
+body.light-mode {
+  --bg-page: #eef0f3;
+  --calc-bg: #ffffff;
+  --display-bg: #f4f5f7;
+  --btn-number: #eef0f3;
+  --btn-number-hover: #e2e5ea;
+  --btn-function: #dfe2e7;
+  --btn-function-hover: #d3d7dd;
+  --btn-operator: #d38a4d;
+  --btn-operator-hover: #e0975a;
+  --btn-equals: #d38a4d;
+  --text-main: #1c1f27;
+  --text-dim: #6a6e76;
+  --shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+}
+
+/* =============================================
+   BASIC PAGE SETUP
+   ============================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-page);
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  transition: background-color 0.3s ease;
+  padding: 20px;
+}
+
+/* =============================================
+   THEME TOGGLE BUTTON
+   ============================================= */
+.theme-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--calc-bg);
+  color: var(--text-main);
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+/* =============================================
+   CALCULATOR CONTAINER (looks like a phone)
+   ============================================= */
+.calculator {
+  width: 350px;
+  max-width: 100%;
+  background-color: var(--calc-bg);
+  border-radius: 32px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  transition: background-color 0.3s ease;
+}
+
+/* =============================================
+   DISPLAY SCREEN
+   ============================================= */
+.display {
+  background-color: var(--display-bg);
+  border-radius: 20px;
+  padding: 24px 18px 18px;
+  margin-bottom: 14px;
+  text-align: right;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.expression {
+  color: var(--text-dim);
+  font-size: 16px;
+  min-height: 20px;
+  word-wrap: break-word;
+}
+
+.result {
+  color: var(--text-main);
+  font-size: 42px;
+  font-weight: 600;
+  /* Long numbers shrink to fit instead of overflowing */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.result.error {
+  color: var(--error-color);
+  font-size: 26px;
+}
+
+/* =============================================
+   HISTORY / COPY TOOLS ROW
+   ============================================= */
+.tools-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tool-btn {
+  background-color: var(--btn-function);
+  color: var(--text-main);
+  border: none;
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.tool-btn:hover {
+  background-color: var(--btn-function-hover);
+}
+
+/* =============================================
+   BUTTON GRID
+   ============================================= */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.btn {
+  border: none;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-main);
+  background-color: var(--btn-number);
+  transition: background-color 0.15s ease, transform 0.08s ease;
+}
+
+/* Zero button is wider (spans 2 columns) like real phone calculators */
+.btn.zero {
+  grid-column: span 2;
+  border-radius: 30px;
+  aspect-ratio: auto;
+}
+
+.btn.number:hover {
+  background-color: var(--btn-number-hover);
+}
+
+.btn.function {
+  background-color: var(--btn-function);
+}
+
+.btn.function:hover {
+  background-color: var(--btn-function-hover);
+}
+
+.btn.operator,
+.btn.equals {
+  background-color: var(--btn-operator);
+  color: #e7dede;
+  font-size: 24px;
+}
+
+.btn.operator:hover,
+.btn.equals:hover {
+  background-color: var(--btn-operator-hover);
+}
+
+/* Click animation: button shrinks slightly when pressed */
+.btn:active {
+  transform: scale(0.92);
+}
+
+/* =============================================
+   HISTORY PANEL
+   ============================================= */
+.history-panel {
+  width: 340px;
+  max-width: 100%;
+  max-height: 400px;
+  background-color: var(--calc-bg);
+  border-radius: 24px;
+  padding: 18px;
+  margin-top: 16px;
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+}
+
+.history-panel.hidden {
+  display: none;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.history-header h3 {
+  color: var(--text-main);
+  margin: 0;
+  font-size: 16px;
+}
+
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.history-list li {
+  color: var(--text-main);
+  font-size: 13px;
+  padding: 8px 4px;
+  border-bottom: 1px solid rgba(154, 158, 166, 0.2);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.history-empty {
+  color: var(--text-dim);
+  justify-content: center !important;
+}
+
+.clear-history-btn {
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* =============================================
+   RESPONSIVE ADJUSTMENTS FOR SMALL SCREENS
+   ============================================= */
+@media (max-width: 400px) {
+  .calculator,
+  .history-panel {
+    width: 100%;
+  }
+
+  .result {
+    font-size: 34px;
+  }
+
+  .btn {
+    font-size: 18px;
+  }
+}

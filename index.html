@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+
+  <!-- Link to our stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Button to switch between dark and light mode -->
+  <button id="themeBtn" class="theme-btn" title="Toggle dark/light mode">🌙</button>
+
+  <!-- Main calculator wrapper -->
+  <div class="calculator">
+
+    <!-- Display screen -->
+    <div class="display">
+      <div id="expression" class="expression"></div>
+      <div id="result" class="result">0</div>
+    </div>
+
+    <!-- Small row with History and Copy buttons -->
+    <div class="tools-row">
+      <button id="historyBtn" class="tool-btn">History</button>
+      <button id="copyBtn" class="tool-btn">Copy</button>
+    </div>
+
+    <!-- Calculator buttons -->
+    <div class="buttons">
+      <button class="btn function" data-action="clear">AC</button>
+      <button class="btn function" data-action="delete">⌫</button>
+      <button class="btn function" data-action="percent">%</button>
+      <button class="btn operator" data-action="divide">÷</button>
+
+      <button class="btn number" data-value="7">7</button>
+      <button class="btn number" data-value="8">8</button>
+      <button class="btn number" data-value="9">9</button>
+      <button class="btn operator" data-action="multiply">×</button>
+
+      <button class="btn number" data-value="4">4</button>
+      <button class="btn number" data-value="5">5</button>
+      <button class="btn number" data-value="6">6</button>
+      <button class="btn operator" data-action="subtract">−</button>
+
+      <button class="btn number" data-value="1">1</button>
+      <button class="btn number" data-value="2">2</button>
+      <button class="btn number" data-value="3">3</button>
+      <button class="btn operator" data-action="add">+</button>
+
+      <button class="btn number zero" data-value="0">0</button>
+      <button class="btn number" data-value=".">.</button>
+      <button class="btn equals" data-action="equals">=</button>
+    </div>
+  </div>
+
+  <!-- History panel (hidden until the History button is clicked) -->
+  <div id="historyPanel" class="history-panel hidden">
+    <div class="history-header">
+      <h3>History</h3>
+      <button id="closeHistoryBtn" class="tool-btn">Close</button>
+    </div>
+    <ul id="historyList" class="history-list">
+      <li class="history-empty">No calculations yet.</li>
+    </ul>
+    <button id="clearHistoryBtn" class="tool-btn clear-history-btn">Clear History</button>
+  </div>
+
+  <!-- Link to our JavaScript file (placed at the end so the HTML loads first) -->
+  <script src="script.js"></script>
+</body>
+</html>
